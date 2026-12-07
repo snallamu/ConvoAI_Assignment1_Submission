@@ -1,0 +1,14 @@
+digraph S { rankdir=LR; node [shape=ellipse, style=filled, fillcolor="#FFF3E0", fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+labelloc=t; label=<<B>Figure: Dialogue stage state machine (ConversationState.stage)</B>>;
+start [shape=point]; idle; collecting; confirming; done;
+start -> idle;
+idle -> collecting [label="claim intent / entities"];
+collecting -> collecting [label="slot filled, still missing a slot\n(ask next question)"];
+collecting -> confirming [label="all required slots filled\n(show summary)"];
+confirming -> confirming [label="correction\n(update slot, re-evaluate)"];
+confirming -> collecting [label="'no' (change something)"];
+confirming -> done [label="'yes' and not EXPIRED\n(create claim CLM-n)"];
+done -> collecting [label="new claim request"];
+collecting -> idle [label="cancel"]; confirming -> idle [label="cancel"];
+idle -> idle [label="policy / status / help\n(no state change)"];
+}

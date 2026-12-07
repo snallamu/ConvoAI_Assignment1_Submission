@@ -1,0 +1,4 @@
+611f121 | snallamu | 2026-12-06 | Add design document, class diagram and updated scripts
+9c07880 | Snallamu | 2026-12-06 | Update README.md
+006a533 | Snallamu | 2026-12-06 | Update README.md
+e575d8b | snallamu | 2026-12-06 | Add project files

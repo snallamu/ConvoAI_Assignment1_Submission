@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Claim Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Expense Claim Assistant</h1>
+    <div class="hdr-right">
+      <span class="sid">session: {{ sessionId }}</span>
+      <button class="ghost" @click="newSession">New session</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="chat">
+      <div class="messages" ref="scroller">
+        <div v-for="(m, i) in messages" :key="i" :class="['row', m.role]">
+          <div class="bubble"><pre>{{ m.text }}</pre></div>
+        </div>
+        <div v-if="busy" class="row bot"><div class="bubble typing">...</div></div>
+      </div>
+
+      <div class="chips">
+        <button v-for="c in quickReplies" :key="c" class="chip" :disabled="busy" @click="send(c)">{{ c }}</button>
+      </div>
+
+      <div v-if="error" class="error">{{ error }}</div>
+      <form class="composer" @submit.prevent="send(input)">
+        <input v-model="input" :disabled="busy" maxlength="500" placeholder="Type a message, e.g. I spent $42 on lunch yesterday" autofocus>
+        <button type="submit" :disabled="busy || !input.trim()">Send</button>
+      </form>
+    </section>
+
+    <aside class="panel">
+      <h2>Dialogue state <small>(live)</small></h2>
+      <div class="kv"><span>Stage</span><b :class="'stage-' + state.stage">{{ state.stage }}</b></div>
+      <div class="kv"><span>Waiting for</span><b>{{ state.pending_slot || '-' }}</b></div>
+      <div class="kv"><span>Last intent</span><b>{{ state.intent || '-' }}</b></div>
+
+      <h3>Claim slots</h3>
+      <ul class="slots">
+        <li v-for="s in slotNames" :key="s" :class="{filled: state.slots[s] !== null && state.slots[s] !== undefined}">
+          <span>{{ s }}</span>
+          <b>{{ fmt(s, state.slots[s]) }}</b>
+        </li>
+      </ul>
+
+      <h3>NLU entities (last turn)</h3>
+      <pre class="trace">{{ traceText }}</pre>
+
+      <h3>Try these</h3>
+      <ul class="examples">
+        <li v-for="e in examples" :key="e"><a href="#" @click.prevent="send(e)">{{ e }}</a></li>
+      </ul>
+    </aside>
+  </main>
+</div>
+
+<script src="vendor/vue.global.prod.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

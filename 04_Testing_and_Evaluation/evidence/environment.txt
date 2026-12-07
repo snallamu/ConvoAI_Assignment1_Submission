@@ -1,0 +1,4 @@
+Host: SN-LAPTOP
+User: sn-laptop\sarav
+Date: 12/06/2026 21:54:33
+Python: Python 3.14.3

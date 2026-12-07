@@ -1,0 +1,5 @@
+[
+  {"id": "CLM-1001", "employee": "EMP-002", "category": "meals", "amount": 38.5, "expense_date": "2026-11-18", "receipt": true, "status": "Paid", "eligible_amount": 38.5, "issues": [], "created": "2026-11-20", "note": "Paid on 2026-11-30."},
+  {"id": "CLM-1002", "employee": "EMP-001", "category": "lodging", "amount": 310.0, "expense_date": "2026-11-25", "receipt": true, "status": "Pending manager approval", "eligible_amount": 250.0, "issues": ["OVER_LIMIT"], "created": "2026-11-27", "note": "Amount exceeds the CAD 250 per-night limit."},
+  {"id": "CLM-1003", "employee": "EMP-001", "category": "transport", "amount": 62.0, "expense_date": "2026-11-28", "receipt": false, "status": "On hold - missing receipt", "eligible_amount": 62.0, "issues": ["MISSING_RECEIPT"], "created": "2026-11-29", "note": "Upload the receipt within 14 days."}
+]

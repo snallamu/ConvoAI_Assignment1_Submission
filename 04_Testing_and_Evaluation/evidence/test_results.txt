@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- D:\MyDOCS\Mtech_Process\Course\Sem3\ConvoAI\Assignment1\expense_assistant_phase1\expense_assistant\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\MyDOCS\Mtech_Process\Course\Sem3\ConvoAI\Assignment1\expense_assistant_phase1\expense_assistant
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/test_api.py::test_api_roundtrip PASSED                             [  3%]
+tests/test_api.py::test_ui_is_served PASSED                              [  7%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[-20 for lunch-greater than zero] PASSED [ 10%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[$0 lunch-greater than zero] PASSED [ 14%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[$1,000,000 taxi-maximum] PASSED [ 17%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[I spent $50 on lunch on 2027-01-10-future] PASSED [ 21%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[my claim for 31 feb 2026 $20 lunch-couldn't read the date] PASSED [ 25%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[status of CLM-9999-couldn't find] PASSED [ 28%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[tell me a joke-only help with expense] PASSED [ 32%]
+tests/test_edge_cases.py::test_invalid_inputs_are_handled_gracefully[   -Please type] PASSED [ 35%]
+tests/test_edge_cases.py::test_expired_claim_cannot_be_submitted PASSED  [ 39%]
+tests/test_edge_cases.py::test_overlong_message_rejected PASSED          [ 42%]
+tests/test_edge_cases.py::test_repeated_misunderstanding_offers_cancel PASSED [ 46%]
+tests/test_edge_cases.py::test_cancel_clears_slots PASSED                [ 50%]
+tests/test_edge_cases.py::test_session_id_path_traversal_is_sanitised PASSED [ 53%]
+tests/test_edge_cases.py::test_alcohol_flagged PASSED                    [ 57%]
+tests/test_nlu.py::test_dates PASSED                                     [ 60%]
+tests/test_nlu.py::test_amount_formats PASSED                            [ 64%]
+tests/test_nlu.py::test_intents PASSED                                   [ 67%]
+tests/test_scenarios.py::test_uc1_complete_claim_carries_context PASSED  [ 71%]
+tests/test_scenarios.py::test_uc2_missing_info_asked_slot_by_slot PASSED [ 75%]
+tests/test_scenarios.py::test_uc3_user_correction_updates_and_reevaluates PASSED [ 78%]
+tests/test_scenarios.py::test_uc3b_correction_of_category PASSED         [ 82%]
+tests/test_scenarios.py::test_uc4_policy_answer_is_cited_and_context_followup PASSED [ 85%]
+tests/test_scenarios.py::test_uc5_overlimit_flight_needs_approval PASSED [ 89%]
+tests/test_scenarios.py::test_uc6_policy_interruption_then_resume PASSED [ 92%]
+tests/test_scenarios.py::test_uc7_status_lookup PASSED                   [ 96%]
+tests/test_scenarios.py::test_state_persists_across_manager_instances PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  D:\MyDOCS\Mtech_Process\Course\Sem3\ConvoAI\Assignment1\expense_assistant_phase1\expense_assistant\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_api.py: 28 warnings
+  D:\MyDOCS\Mtech_Process\Course\Sem3\ConvoAI\Assignment1\expense_assistant_phase1\expense_assistant\.venv\Lib\site-packages\starlette\_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+
+tests/test_api.py: 12 warnings
+  D:\MyDOCS\Mtech_Process\Course\Sem3\ConvoAI\Assignment1\expense_assistant_phase1\expense_assistant\.venv\Lib\site-packages\fastapi\routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 28 passed, 41 warnings in 1.36s =======================

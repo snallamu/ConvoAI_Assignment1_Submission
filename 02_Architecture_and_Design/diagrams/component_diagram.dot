@@ -1,0 +1,13 @@
+digraph C { rankdir=LR; nodesep=0.4; ranksep=0.7; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+labelloc=t; label=<<B>Figure: Component diagram</B>>;
+User [shape=ellipse, fillcolor="#FFFFFF"];
+subgraph cluster_ui { label="Presentation (M4)"; style=dashed; UI [label="Vue 3 chat UI\nstatic/app.js", fillcolor="#F3E5F5"]; CLI [label="CLI\ncli.py", fillcolor="#F3E5F5"]; API [label="FastAPI\napi.py  POST /chat", fillcolor="#F3E5F5"]; }
+subgraph cluster_core { label="Application logic (M3)"; style=dashed; DM [label="Dialogue Manager\ndialogue.py", fillcolor="#FFF3E0"]; ST [label="Session store (JSON)\nstate.py", shape=cylinder, fillcolor="#FFF3E0"]; }
+subgraph cluster_nlu { label="Understanding (M1)"; style=dashed; NLU [label="NLU\nnlu.py", fillcolor="#E3F2FD"]; }
+subgraph cluster_know { label="Policy knowledge (M2)"; style=dashed; RET [label="TF-IDF retriever\npolicy_retriever.py", fillcolor="#E8F5E9"]; RUL [label="Rules engine\nrules.py", fillcolor="#E8F5E9"]; POL [label="policy.json", shape=cylinder, fillcolor="#E8F5E9"]; }
+subgraph cluster_back { label="Back-end (M4)"; style=dashed; CS [label="Claim service\nclaims.py", fillcolor="#F3E5F5"]; DB [label="SQLite claims.db", shape=cylinder, fillcolor="#F3E5F5"]; }
+User -> UI; User -> CLI; UI -> API [label="HTTP JSON"]; CLI -> DM; API -> DM;
+DM -> NLU [label="parse()"]; NLU -> DM [label="intent + entities", style=dashed];
+DM -> ST [dir=both, label="load/save"]; DM -> RET [label="search()"]; DM -> RUL [label="evaluate()"];
+RET -> POL; RUL -> POL; DM -> CS [label="create/get"]; CS -> DB;
+}

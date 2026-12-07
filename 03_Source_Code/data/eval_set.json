@@ -1,0 +1,26 @@
+{
+ "intents": [
+  ["I want to claim a taxi", "submit_claim"], ["I spent $42 on lunch yesterday", "submit_claim"],
+  ["please reimburse my hotel stay", "submit_claim"], ["I bought a flight for $500", "submit_claim"],
+  ["I need to file an expense for office supplies", "submit_claim"],
+  ["What is the hotel limit?", "policy_question"], ["Do I need a receipt for a taxi?", "policy_question"],
+  ["how long until I get paid?", "policy_question"], ["Is alcohol reimbursable?", "policy_question"],
+  ["what's the maximum for meals?", "policy_question"], ["What is the claim deadline?", "policy_question"],
+  ["status of CLM-1001", "check_status"], ["where is CLM-1002", "check_status"], ["track my claim", "check_status"],
+  ["actually it was $45", "correction"], ["sorry, I meant the hotel not the taxi", "correction"], ["make it 30", "correction"],
+  ["cancel", "cancel"], ["never mind", "cancel"], ["start over", "cancel"],
+  ["hello", "greeting"], ["hi there", "greeting"], ["help", "help"], ["what can you do", "help"],
+  ["yes", "confirm"], ["go ahead", "confirm"], ["no", "deny"], ["nope", "deny"],
+  ["tell me a joke", "out_of_scope"], ["what's the weather in Toronto", "out_of_scope"], ["asdfgh", "out_of_scope"]
+ ],
+ "slots": [
+  ["I spent $42 on lunch yesterday", {"category": "meals", "amount": 42.0, "date": "2026-12-03"}],
+  ["taxi for $35 on 2026-12-01", {"category": "transport", "amount": 35.0, "date": "2026-12-01"}],
+  ["hotel 310 dollars 3 days ago", {"category": "lodging", "amount": 310.0, "date": "2026-12-01"}],
+  ["flight $950.50 on 20 Nov 2026", {"category": "flights", "amount": 950.5, "date": "2026-11-20"}],
+  ["bought printer toner for $89 last monday", {"category": "supplies", "amount": 89.0, "date": "2026-11-30"}],
+  ["dinner $1,200 on Nov 5, 2026", {"category": "meals", "amount": 1200.0, "date": "2026-11-05"}],
+  ["uber ride 28.75 CAD yesterday", {"category": "transport", "amount": 28.75, "date": "2026-12-03"}],
+  ["coffee for $6", {"category": "meals", "amount": 6.0, "date": null}]
+ ]
+}
