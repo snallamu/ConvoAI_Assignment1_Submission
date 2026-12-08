@@ -32,14 +32,15 @@ flowchart LR
 Context is carried by (a) persisted slots, (b) `pending_slot` for elliptical answers, (c) `last_category` for policy follow-ups.
 
 ## Module interfaces
-| Module | Interface |
-|---|---|
-| nlu | `parse(text, today, expecting) -> NLUResult(intent, Entities)` |
-| policy_retriever | `PolicyRetriever.search(query, category_hint, k) -> [(section, score)]` |
-| rules | `PolicyRules.evaluate(cat, amount, date, receipt, today, alcohol) -> Evaluation(status, eligible_amount, issues)` |
-| state | `SessionStore.load/save/delete(session_id)` |
-| claims | `ClaimService.create(...) -> dict`, `.get(claim_id)` |
-| dialogue | `DialogueManager.handle(session_id, message) -> Reply` |
+| Module | Owner | Interface |
+|---|---|---|
+| nlu | M1 - Bharat M (2025aa05641) | `parse(text, today, expecting) -> NLUResult(intent, Entities)` |
+| policy_retriever | M2 - Rajeshkumar Pudi (2025aa05763) | `PolicyRetriever.search(query, category_hint, k) -> [(section, score)]` |
+| rules | M2 - Rajeshkumar Pudi (2025aa05763) | `PolicyRules.evaluate(cat, amount, date, receipt, today, alcohol) -> Evaluation(status, eligible_amount, issues)` |
+| state | M3 - Saravanan Nallamuthu (2025ab05285) | `SessionStore.load/save/delete(session_id)` |
+| dialogue | M3 - Saravanan Nallamuthu (2025ab05285) | `DialogueManager.handle(session_id, message) -> Reply` |
+| claims | M4 - Sweta Gaur (2025aa05644) | `ClaimService.create(...) -> dict`, `.get(claim_id)` |
+| api, cli, factory, config, static/ (Vue 3 UI) | M4 - Sweta Gaur (2025aa05644) | `POST /chat`, `POST /reset/{id}`, `GET /health`, `build_manager()` |
 
 ## Technology decision table
 | Decision | Choice | Why | Trade-off |

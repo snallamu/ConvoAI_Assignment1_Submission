@@ -34,17 +34,17 @@ Design choices that explain most of the code:
 
 | File | Module / owner | Lines | One-line job |
 |---|---|---|---|
-| `app/config.py` | M4 Sweta | 18 | Paths, limits, the pinned-date hook |
-| `app/nlu.py` | M1 Bharat | 240 | Text to intent + entities |
-| `app/policy_retriever.py` | M2 Rajeshkumar | 58 | TF-IDF search over policy sections |
-| `app/rules.py` | M2 Rajeshkumar | 73 | Deterministic claim evaluation |
-| `app/state.py` | M3 Saravanan | 57 | Conversation state + JSON persistence |
-| `app/dialogue.py` | M3 Saravanan | 284 | The brain: routing, slot filling, replies |
-| `app/claims.py` | M4 Sweta | 48 | SQLite mock back-end |
-| `app/factory.py` | M4 Sweta | 24 | Builds and wires all components |
-| `app/api.py` | M4 Sweta | 43 | FastAPI endpoints + serves the UI |
-| `app/cli.py` | M4 Sweta | 27 | Terminal chat loop |
-| `app/static/*` | M4 Sweta | 182 | Vue 3 chat page |
+| `app/config.py` | M4 Sweta Gaur | 18 | Paths, limits, the pinned-date hook |
+| `app/nlu.py` | M1 Bharat M | 240 | Text to intent + entities |
+| `app/policy_retriever.py` | M2 Rajeshkumar Pudi | 58 | TF-IDF search over policy sections |
+| `app/rules.py` | M2 Rajeshkumar Pudi | 73 | Deterministic claim evaluation |
+| `app/state.py` | M3 Saravanan Nallamuthu | 57 | Conversation state + JSON persistence |
+| `app/dialogue.py` | M3 Saravanan Nallamuthu | 284 | The brain: routing, slot filling, replies |
+| `app/claims.py` | M4 Sweta Gaur | 48 | SQLite mock back-end |
+| `app/factory.py` | M4 Sweta Gaur | 24 | Builds and wires all components |
+| `app/api.py` | M4 Sweta Gaur | 43 | FastAPI endpoints + serves the UI |
+| `app/cli.py` | M4 Sweta Gaur | 27 | Terminal chat loop |
+| `app/static/*` | M4 Sweta Gaur | 182 | Vue 3 chat page |
 | `data/*.json` | shared | - | Policy, seed claims, evaluation set |
 | `scripts/*.py` | M1 / M4 | - | Metrics, transcripts, design PDF |
 | `tests/*.py` | all | - | Pytest suite (28 tests per the restore notes) |

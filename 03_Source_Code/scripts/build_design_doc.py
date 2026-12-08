@@ -54,7 +54,7 @@ doc.addPageTemplates([PageTemplate("portrait", [fp], onPage=footer, pagesize=let
 s = []
 s += [Spacer(1, 1.2 * inch), Paragraph("Design Document", T), Paragraph("Expense Claim Assistant", mk("x", "Title", fontSize=16, leading=20, textColor=BRAND, alignment=0)),
       Paragraph("Task-oriented conversational AI | Course S1-26_AIMLCZG521 Conversational AI | Assignment 1, Phase I", SUB),
-      Spacer(1, 10), p("<b>Team:</b> Member 1 (name, reg. no.) | Member 2 | Member 3 | Member 4 &nbsp;&nbsp; <i>(fill in before submission)</i>"),
+      Spacer(1, 10), p("<b>Team:</b> Bharat M (2025aa05641, M1 NLU) | Rajeshkumar Pudi (2025aa05763, M2 Policy) | Saravanan Nallamuthu (2025ab05285, M3 Dialogue) | Sweta Gaur (2025aa05644, M4 Integration)"),
       p("<b>Repository tag:</b> assignment-1 &nbsp;&nbsp; <b>Version:</b> 1.0 (Phase I) &nbsp;&nbsp; <b>Date:</b> December 2026"),
       Spacer(1, 14)]
 s += tbl([["Section", "Content"],
@@ -100,13 +100,13 @@ s += tbl([["Step", "Processing", "Component"],
 s += [Paragraph("3. Module design and interfaces", H1),
       p("Each module is owned by one team member and has a narrow interface, which keeps the modules independently testable.")]
 s += tbl([["Module (owner)", "Responsibility", "Public interface"],
-          ["NLU (M1) nlu.py", "Rule-based intent classification and entity extraction", f"{c('parse(text, today, expecting) -> NLUResult')}"],
-          ["Policy retrieval (M2) policy_retriever.py", "TF-IDF search over policy sections with citations", f"{c('PolicyRetriever.search(query, category_hint, k)')}"],
-          ["Rules engine (M2) rules.py", "Deterministic limit, receipt and deadline checks", f"{c('PolicyRules.evaluate(...) -> Evaluation')}; {c('receipt_required')}"],
-          ["State (M3) state.py", "Dialogue state and JSON persistence per session", f"{c('SessionStore.load/save/delete')}"],
-          ["Dialogue manager (M3) dialogue.py", "Orchestration, slot filling, corrections, confirmation", f"{c('handle(session_id, message) -> Reply')}"],
-          ["Claim service (M4) claims.py", "Mock back-end (SQLite)", f"{c('create(...) -> dict')}, {c('get(claim_id) -> dict')}"],
-          ["Interfaces (M4) api.py, cli.py, static/", "REST endpoints, terminal client, Vue UI", f"{c('POST /chat')}, {c('POST /reset/{id}')}, {c('GET /health')}"]], [1.8, 2.3, 2.4])
+          ["NLU (M1 - Bharat M) nlu.py", "Rule-based intent classification and entity extraction", f"{c('parse(text, today, expecting) -> NLUResult')}"],
+          ["Policy retrieval (M2 - Rajeshkumar Pudi) policy_retriever.py", "TF-IDF search over policy sections with citations", f"{c('PolicyRetriever.search(query, category_hint, k)')}"],
+          ["Rules engine (M2 - Rajeshkumar Pudi) rules.py", "Deterministic limit, receipt and deadline checks", f"{c('PolicyRules.evaluate(...) -> Evaluation')}; {c('receipt_required')}"],
+          ["State (M3 - Saravanan Nallamuthu) state.py", "Dialogue state and JSON persistence per session", f"{c('SessionStore.load/save/delete')}"],
+          ["Dialogue manager (M3 - Saravanan Nallamuthu) dialogue.py", "Orchestration, slot filling, corrections, confirmation", f"{c('handle(session_id, message) -> Reply')}"],
+          ["Claim service (M4 - Sweta Gaur) claims.py", "Mock back-end (SQLite)", f"{c('create(...) -> dict')}, {c('get(claim_id) -> dict')}"],
+          ["Interfaces (M4 - Sweta Gaur) api.py, cli.py, static/", "REST endpoints, terminal client, Vue UI", f"{c('POST /chat')}, {c('POST /reset/{id}')}, {c('GET /health')}"]], [1.8, 2.3, 2.4])
 
 # 4 landscape class diagram
 s += [NextPageTemplate("landscape"), PageBreak(), Paragraph("4. Class design", H1)]

@@ -1,5 +1,5 @@
 # Technical report outline (PDF) - paste real content/screenshots from BITS Prayogshala runs
-1. Cover: title, course S1-26_AIMLCZG521, four members (name, reg. no.), date, GitHub URL, Stream URL
+1. Cover: title, course S1-26_AIMLCZG521, four members: Bharat M (2025aa05641), Rajeshkumar Pudi (2025aa05763), Saravanan Nallamuthu (2025ab05285), Sweta Gaur (2025aa05644), date, GitHub URL, Stream URL
 2. Abstract (150 words)  3. Problem, users, objectives, requirements (docs/USE_CASES.md)  4. Five+ use-case table
 5. Architecture: diagram (export from ARCHITECTURE.md), pipeline, state design, module interfaces, technology table
 6. Design choices and trade-offs (why rules over LLM, TF-IDF, SQLite; what you would change)

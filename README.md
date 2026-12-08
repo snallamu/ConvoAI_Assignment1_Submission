@@ -139,13 +139,13 @@ flowchart LR
 ```
 ConvoAI_Assignment1/
 ├── ASSIGNMENT_README.md            <- this file
-├── 01_Problem_and_Use_Cases/       USE_CASES.md
-├── 02_Architecture_and_Design/     ARCHITECTURE.md, design-document PDF, diagrams/
+├── 01_Problem_and_Use_Cases/       USE_CASES.md, Problem_and_Use_Cases.pdf
+├── 02_Architecture_and_Design/     ARCHITECTURE.md, design-document PDF, Flowcharts PDF/PNG, Source_Code_Walkthrough (md + pdf), diagrams/
 ├── 03_Source_Code/                 app/, data/, scripts/, tests/, requirements.txt, setup scripts
 ├── 04_Testing_and_Evaluation/      metrics.json, evidence/
-├── 05_Conversation_Transcripts/    transcripts.md
-├── 06_Technical_Report/            REPORT_OUTLINE.md (final report PDF goes here)
-├── 07_Contribution_Matrix/         CONTRIBUTION_MATRIX.md
+├── 05_Conversation_Transcripts/    transcripts.md, Conversation_Transcripts.pdf
+├── 06_Technical_Report/            Technical_Report.pdf, REPORT_OUTLINE.md
+├── 07_Contribution_Matrix/         CONTRIBUTION_MATRIX.md, Contribution_Matrix.pdf, COMMIT_PLAN.md
 └── 08_Video_Plan_and_Links/        VIDEO_SCRIPT.md, VIDEO_LINK.md   (the video file itself is not stored)
 ```
 
